@@ -136,7 +136,7 @@ export function Footer() {
               <ContactItem
                 icon={<MapPin size={17} />}
                 title="آدرس"
-                value="تهران، نیاوران، باهنر، قبل سعیدی، پلاک ۶۲، واحد ۶"
+                value="تهران، نیاوران، باهنر، قبل از سعیدی، پلاک ۶۲، واحد ۱۵"
               />
             </div>
 
