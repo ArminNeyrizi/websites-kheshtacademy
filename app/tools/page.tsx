@@ -19,7 +19,7 @@ import {
 type Tool = {
   title: string;
   description: string;
-  href: string;
+  href?: string;
   category: string;
   icon: React.ElementType;
   iconBg: string;
@@ -31,7 +31,6 @@ const tools: Tool[] = [
     title: "محاسبه تعرفه نظام مهندسی ۱۴۰۵",
     description:
       "برآورد هزینه خدمات نظام مهندسی بر اساس زیربنا و تعداد طبقات ساختمان.",
-    href: "/tools/engineering-fees-1405",
     category: "محاسبات مالی",
     icon: Calculator,
     iconBg: "bg-red-50",
@@ -61,7 +60,6 @@ const tools: Tool[] = [
     title: "محاسبه زیربنا و مساحت",
     description:
       "محاسبه سریع زیربنا، مساحت مفید و مشاعات ساختمان.",
-    href: "/tools/area",
     category: "محاسبات فنی",
     icon: Ruler,
     iconBg: "bg-cyan-50",
@@ -71,7 +69,6 @@ const tools: Tool[] = [
     title: "برنامه زمان‌بندی پروژه",
     description:
       "تنظیم و بررسی مراحل اصلی زمان‌بندی پروژه ساختمانی.",
-    href: "/tools/project-schedule",
     category: "مدیریت پروژه",
     icon: CalendarDays,
     iconBg: "bg-green-50",
@@ -81,7 +78,6 @@ const tools: Tool[] = [
     title: "محاسبه مصالح ساختمانی",
     description:
       "برآورد اولیه مقدار مصالح مورد نیاز بر اساس اطلاعات پروژه.",
-    href: "/tools/materials",
     category: "محاسبات فنی",
     icon: Building2,
     iconBg: "bg-orange-50",
@@ -91,7 +87,6 @@ const tools: Tool[] = [
     title: "محاسبه هزینه پروژه",
     description:
       "برآورد اولیه هزینه‌های اصلی اجرای پروژه ساختمانی.",
-    href: "/tools/project-cost",
     category: "محاسبات مالی",
     icon: Wallet,
     iconBg: "bg-purple-50",
@@ -101,7 +96,6 @@ const tools: Tool[] = [
     title: "مدیریت مستندات پروژه",
     description:
       "ساماندهی و بررسی مدارک و مستندات مورد نیاز پروژه.",
-    href: "/tools/documents",
     category: "مدیریت پروژه",
     icon: FileText,
     iconBg: "bg-yellow-50",
@@ -111,7 +105,6 @@ const tools: Tool[] = [
     title: "چک‌لیست‌های اجرایی ساختمان",
     description:
       "چک‌لیست‌های کاربردی برای کنترل کیفیت و اجرای صحیح عملیات.",
-    href: "/tools/checklists",
     category: "مدیریت پروژه",
     icon: ClipboardList,
     iconBg: "bg-red-50",
@@ -302,12 +295,9 @@ export default function ToolsPage() {
             {filteredTools.map((tool) => {
               const Icon = tool.icon;
 
-              return (
-                <Link
-                  key={tool.href}
-                  href={tool.href}
-                  className="group rounded-2xl border border-neutral-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg"
-                >
+              const cardClass = "rounded-2xl border border-neutral-200 bg-white p-6";
+              const content = (
+                <>
                   {/* Icon */}
 
                   <div
@@ -339,11 +329,31 @@ export default function ToolsPage() {
 
                   {/* Link */}
 
-                  <div className="mt-6 flex items-center gap-1 text-sm font-bold text-[#a82d2a] transition group-hover:gap-2">
-                    استفاده از ابزار
-                    <span>←</span>
-                  </div>
+                  {tool.href ? (
+                    <div className="mt-6 flex items-center gap-1 text-sm font-bold text-[#a82d2a] transition group-hover:gap-2">
+                      استفاده از ابزار
+                      <span aria-hidden="true">←</span>
+                    </div>
+                  ) : (
+                    <span className="mt-6 inline-flex rounded-full bg-neutral-100 px-3 py-1 text-xs font-bold text-neutral-700">
+                      به‌زودی
+                    </span>
+                  )}
+                </>
+              );
+
+              return tool.href ? (
+                <Link
+                  key={tool.title}
+                  href={tool.href}
+                  className={`${cardClass} group transition duration-200 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg`}
+                >
+                  {content}
                 </Link>
+              ) : (
+                <article key={tool.title} className={cardClass}>
+                  {content}
+                </article>
               );
             })}
           </div>
